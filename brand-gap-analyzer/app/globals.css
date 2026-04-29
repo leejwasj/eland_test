@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic+Coding&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --pink: #F4789A;
+  --pink-d: #D45C7E;
+  --pink-l: #FFE4EE;
+  --pink-xl: #FFF0F5;
+  --bg: #FFF6F8;
+  --bg2: #FFEEF2;
+  --bg3: #FFD9E4;
+  --card: #FFFFFF;
+  --green: #7BBF5A;
+  --green-d: #4E8A32;
+  --green-l: #E8F5E2;
+  --sky: #A8D8F0;
+  --sky-d: #4AABDA;
+  --red: #FF6B6B;
+  --red-d: #C0392B;
+  --red-l: #FFE4E4;
+  --yellow: #FFD166;
+  --yellow-d: #C9A000;
+  --yellow-l: #FFF3CD;
+  --brown: #8B6254;
+  --brown-l: #F5E6E0;
+  --text: #5C3A4A;
+  --text-m: #9A7080;
+  --radius: 20px;
+  --radius-sm: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Jua', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Card */
+.card {
+  background: var(--card);
+  border: 2.5px solid var(--bg3);
+  border-radius: var(--radius);
+  box-shadow: 0 3px 0 var(--bg3);
+}
+
+/* Button Primary */
+.btn-primary {
+  background: var(--pink);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 3px 0 var(--pink-d);
+  font-family: 'Jua', sans-serif;
+  padding: 10px 20px;
+  font-size: 14px;
+  transition: transform 0.1s, box-shadow 0.1s;
+  cursor: pointer;
+}
+.btn-primary:hover { filter: brightness(1.05); }
+.btn-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--pink-d);
+}
+
+/* Button Secondary */
+.btn-secondary {
+  background: white;
+  color: var(--text);
+  border: 2.5px solid var(--pink-l);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 3px 0 var(--bg3);
+  font-family: 'Jua', sans-serif;
+  padding: 10px 20px;
+  font-size: 14px;
+  transition: transform 0.1s, box-shadow 0.1s;
+  cursor: pointer;
+}
+.btn-secondary:hover { background: var(--pink-xl); }
+.btn-secondary:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--bg3);
+}
+
+/* Badge */
+.badge-high {
+  background: var(--red-l);
+  color: var(--red-d);
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: bold;
+}
+.badge-medium {
+  background: var(--yellow-l);
+  color: var(--yellow-d);
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: bold;
+}
+.badge-low {
+  background: var(--green-l);
+  color: var(--green-d);
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: bold;
+}
+.badge-sky {
+  background: #E0F3FC;
+  color: var(--sky-d);
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 11px;
+}
+
+/* Insight box */
+.insight-box {
+  background: var(--pink-xl);
+  border: 2.5px solid var(--green-l);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+  padding-top: 14px;
+}
+.insight-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--pink) 0px,
+    var(--pink) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+/* Bar chart track */
+.bar-track {
+  background: var(--bg2);
+  border-radius: 20px;
+  height: 14px;
+  overflow: hidden;
+}
+
+/* Dashed divider */
+.dashed-divider {
+  border-top: 2.5px dashed var(--bg3);
+}
+
+/* Loading spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spinner {
+  width: 20px; height: 20px;
+  border: 3px solid var(--pink-l);
+  border-top-color: var(--pink);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Tab active */
+.tab-active {
+  background: var(--pink) !important;
+  color: white !important;
+  border-top: 3px solid var(--pink-d);
+}
+
+/* Pill tag */
+.pill {
+  display: inline-block;
+  background: var(--pink-l);
+  color: var(--pink-d);
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 12px;
+  margin: 2px;
+}
+
+/* Number highlight */
+.num-highlight {
+  font-size: clamp(17px, 3vw, 22px);
+  font-weight: bold;
+  color: var(--pink-d);
+}
+
+/* Code / ID */
+code, .code {
+  font-family: 'Nanum Gothic Coding', monospace;
+  font-size: 12px;
+  background: var(--bg2);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+/* Toast */
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.toast { animation: slideUp 0.3s ease; }
+
+/* Skeleton loading */
+@keyframes shimmer {
+  from { background-position: -200px 0; }
+  to { background-position: 200px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--bg2) 25%, var(--pink-l) 50%, var(--bg2) 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 10px;
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}
